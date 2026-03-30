@@ -1,0 +1,7 @@
+export { AboutSection } from './AboutSection.tsx'
+export { BlogSection } from './BlogSection.tsx'
+export { ContactSection } from './ContactSection.tsx'
+export { FooterSection } from './FooterSection.tsx'
+export { HeroSection } from './HeroSection.tsx'
+export { ProjectsSection } from './ProjectsSection.tsx'
+export { StatsBar } from './StatsBar.tsx'

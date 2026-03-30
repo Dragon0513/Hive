@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-hive-navy: #040d1a;
+  --color-hive-navy2: #071526;
+  --color-hive-navy3: #0a1d35;
+  --color-hive-blue: #0a4a8a;
+  --color-hive-gold: #f0a020;
+  --color-hive-gold2: #d4880a;
+  --color-hive-teal: #00d4ff;
+  --color-hive-text: #e8f0ff;
+  --color-hive-muted: #7a8fb0;
+  --color-hive-dim: #3a4a65;
+  --font-sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  /* Tailwind v4 font utilities: font-sans / font-mono pick up --font-* above */
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.35rem;
+  --background: #040d1a;
+  --foreground: #e8f0ff;
+  --primary: #f0a020;
+  --primary-foreground: #040d1a;
+  --secondary: #071526;
+  --muted: #0a1d35;
+  --muted-foreground: #7a8fb0;
+  --accent: rgba(240, 160, 32, 0.12);
+  --accent-foreground: #f0a020;
+  --border: rgba(240, 160, 32, 0.2);
+  --input: rgba(240, 160, 32, 0.15);
+  --ring: #f0a020;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-hive-navy text-hive-text font-sans antialiased overflow-x-hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(10, 74, 138, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 74, 138, 0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family:
+      "Barlow Condensed",
+      ui-sans-serif,
+      system-ui,
+      sans-serif;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-delay-1 {
+    transition-delay: 0.1s;
+  }
+
+  .reveal-delay-2 {
+    transition-delay: 0.2s;
+  }
+
+  .reveal-delay-3 {
+    transition-delay: 0.3s;
+  }
+
+  .clip-chamfer-sm {
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .clip-chamfer {
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .clip-hex-photo {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  .clip-hex-icon {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+}
